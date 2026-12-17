@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.38010.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoryVault", "StoryVault\StoryVault.csproj", "{988A61AF-7EA3-45E4-A184-B1AB8E3FFEC1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{988A61AF-7EA3-45E4-A184-B1AB8E3FFEC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{988A61AF-7EA3-45E4-A184-B1AB8E3FFEC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{988A61AF-7EA3-45E4-A184-B1AB8E3FFEC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{988A61AF-7EA3-45E4-A184-B1AB8E3FFEC1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A43BAAD7-52A7-4C37-A216-1BDA4B51A922}
+	EndGlobalSection
+EndGlobal

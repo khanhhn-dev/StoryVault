@@ -1,0 +1,128 @@
+.topbar {
+  border-bottom: 1px solid var(--line);
+  background: rgba(251,252,249,.96);
+}
+
+.topbar-inner,
+.app-shell,
+.app-footer-inner {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+.topbar-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px var(--green);
+  vertical-align: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.nav-links a,
+.logout-form button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #59655f;
+  padding: 9px 10px;
+  font: 800 .78rem "Segoe UI", Helvetica, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.logout-form button:hover,
+.logout-form button:focus-visible {
+  background: #e8ede8;
+}
+
+.nav-links .nav-accent {
+  background: var(--green);
+  color: #fff;
+}
+
+.logout-form { margin: 0; }
+
+.app-shell {
+  flex: 1;
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+.app-footer {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  color: var(--muted);
+}
+
+.app-footer-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: .82rem;
+}
+
+@media (min-width: 720px) {
+  .topbar-inner,
+  .app-shell,
+  .app-footer-inner {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar-inner {
+    align-items: flex-start;
+    padding-block: 10px;
+  }
+
+  .nav-links {
+    max-width: 70%;
+  }
+
+  .nav-links a,
+  .logout-form button {
+    min-height: 36px;
+    padding: 7px 8px;
+  }
+
+  .app-shell {
+    padding-top: 20px;
+  }
+}

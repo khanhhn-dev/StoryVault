@@ -1,0 +1,88 @@
+@model StoryVault.ViewModels.SeriesEditViewModel
+
+@{
+    var isEdit = ViewData["IsEdit"] as bool? == true;
+    var formAction = isEdit ? "Edit" : "Create";
+    var pageEyebrow = isEdit ? "Cập nhật thông tin" : "Thêm mới";
+    var pageTitle = isEdit ? "Chỉnh sửa bộ truyện" : "Thêm bộ truyện";
+    var submitText = isEdit ? "Lưu thay đổi" : "Tạo bộ truyện";
+}
+
+<section class="series-form-page">
+    <header class="series-form-header">
+        <p>@pageEyebrow</p>
+        <h1>@pageTitle</h1>
+    </header>
+
+    <form asp-action="@formAction" method="post" enctype="multipart/form-data" class="series-form">
+        @if (isEdit)
+        {
+            <input asp-for="Id" type="hidden" />
+        }
+
+        <div asp-validation-summary="ModelOnly" class="series-form-summary"></div>
+
+        <div class="series-form-grid">
+            <div class="series-form-fields">
+                <div class="series-form-field">
+                    <label asp-for="Title">Tiêu đề</label>
+                    <input asp-for="Title" class="series-form-input" autocomplete="off" />
+                    <span asp-validation-for="Title" class="series-form-validation"></span>
+                </div>
+
+                <div class="series-form-field">
+                    <label asp-for="Author">Tác giả</label>
+                    <input asp-for="Author" class="series-form-input" autocomplete="off" />
+                    <span asp-validation-for="Author" class="series-form-validation"></span>
+                </div>
+
+                <div class="series-form-field">
+                    <label asp-for="Publisher">Nhà xuất bản</label>
+                    <input asp-for="Publisher" class="series-form-input" autocomplete="off" />
+                    <span asp-validation-for="Publisher" class="series-form-validation"></span>
+                </div>
+
+                <div class="series-form-field">
+                    <label asp-for="Volumes">Số tập</label>
+                    <input asp-for="Volumes" class="series-form-input" inputmode="numeric" />
+                    <span asp-validation-for="Volumes" class="series-form-validation"></span>
+                </div>
+            </div>
+
+            <div class="series-form-cover">
+                <label asp-for="CoverFile" class="series-form-cover-label">Ảnh bìa</label>
+
+                <div class="series-cover-preview">
+                    @if (isEdit && !string.IsNullOrWhiteSpace(Model.CoverUrl))
+                    {
+                        <img id="current-cover"
+                             src="@Model.CoverUrl"
+                             alt="Ảnh bìa hiện tại"
+                             class="series-cover-preview-image" />
+                    }
+                    else
+                    {
+                        <div id="cover-placeholder" class="series-cover-placeholder" aria-hidden="true">
+                            <span>Ảnh bìa</span>
+                        </div>
+                    }
+                    <img id="cover-preview"
+                         alt="Xem trước ảnh bìa mới"
+                         class="series-cover-preview-image"
+                         hidden />
+                </div>
+
+                <input asp-for="CoverFile"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp"
+                       class="series-form-file" />
+                <span asp-validation-for="CoverFile" class="series-form-validation"></span>
+            </div>
+        </div>
+
+        <div class="series-form-actions">
+            <a asp-controller="Series" asp-action="Index" class="series-form-cancel">Hủy</a>
+            <button type="submit" class="series-form-submit">@submitText</button>
+        </div>
+    </form>
+</section>

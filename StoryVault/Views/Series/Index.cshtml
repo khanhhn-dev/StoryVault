@@ -1,0 +1,85 @@
+@model IReadOnlyCollection<StoryVault.ViewModels.SeriesListViewModel>
+
+@{
+    ViewData["Title"] = "Bộ truyện";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/series.css" asp-append-version="true" />
+}
+
+<section class="series-heading">
+    <div>
+        <p>Danh mục truyện</p>
+        <h1>Bộ truyện</h1>
+    </div>
+    <form asp-action="Index" method="get" class="series-search" role="search">
+        <label for="search" class="sr-only">Tìm kiếm bộ truyện</label>
+        <input id="search" name="search" value="@ViewBag.Search" placeholder="Tìm theo tên, tác giả hoặc nhà xuất bản" />
+        <button type="submit">Tìm kiếm</button>
+    </form>
+</section>
+
+<div class="series-actions">
+    @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+    {
+        <a class="add-series" asp-action="Create">＋ Thêm bộ truyện</a>
+    }
+</div>
+
+@if (TempData["CatalogError"] is string catalogError)
+{
+    <div class="empty-state" role="alert">@catalogError</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h2>Không tìm thấy bộ truyện</h2>
+        <p>Thử tên truyện, tác giả hoặc nhà xuất bản khác.</p>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Search))
+        {
+            <a class="button button-secondary" asp-action="Index">Xóa bộ lọc</a>
+        }
+    </div>
+}
+
+<section class="series-gallery" aria-label="Danh sách bộ truyện">
+    @foreach (var series in Model)
+    {
+        <article class="series-card">
+            <div class="series-cover">
+                @if (!string.IsNullOrWhiteSpace(series.CoverUrl))
+                {
+                    <img src="@series.CoverUrl"
+                         alt="Bìa @series.Title"
+                         loading="lazy"
+                         onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+                }
+                <span class="series-cover-placeholder"
+                      aria-hidden="true"
+                      @(string.IsNullOrWhiteSpace(series.CoverUrl) ? "" : "hidden")>
+                    @(string.IsNullOrWhiteSpace(series.Title) ? "?" : series.Title.Substring(0, 1).ToUpperInvariant())
+                </span>
+            </div>
+            <div class="series-card-body">
+                <h2>@series.Title</h2>
+                <p>@series.Author · @(series.IsOneShot ? "Một cuốn" : $"{series.Volumes} tập")</p>
+                <div class="series-card-footer">
+                    <span>@series.Publisher</span>
+                    <a asp-controller="Volume" asp-action="Index" asp-route-seriesId="@series.Id">Xem tập →</a>
+                </div>
+                @if (series.CanEdit)
+                {
+                    <div class="series-owner-actions">
+                        <a asp-action="Edit" asp-route-id="@series.Id">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@series.Id" method="post"
+                              onsubmit="return confirm('Xóa bộ truyện @series.Title khỏi danh mục?');">
+                            <button type="submit">Xóa</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </article>
+    }
+</section>

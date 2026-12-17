@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biến thể 3 — Tủ sách tối giản</title>
+  <style>
+    :root {
+      --bg: #eef1ed;
+      --ink: #18251f;
+      --white: #fbfcf9;
+      --green: #2f654d;
+      --lime: #cddc75;
+      --line: #d4dad2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Helvetica, sans-serif;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(251,252,249,.94);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 10px 16px;
+    }
+    .brand { font-weight: 900; letter-spacing: -.04em; }
+    .brand::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px var(--green); }
+    .nav { display: flex; gap: 3px; }
+    .nav a { color: #59655f; border-radius: 99px; padding: 9px 10px; font-size: .78rem; text-decoration: none; }
+    .nav a:last-child { background: var(--green); color: #fff; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 28px 16px 64px; }
+    .heading {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+    .heading p { margin: 0 0 5px; color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.1rem,10vw,4.6rem); letter-spacing: -.07em; }
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(36,56,46,.06);
+    }
+    .search input { min-width: 0; border: 0; background: transparent; padding: 12px 14px; outline: none; }
+    .search button { border: 0; border-radius: 11px; margin: 5px; background: var(--green); color: #fff; padding-inline: 14px; font-weight: 800; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+    .cover { aspect-ratio: 3 / 4.1; background: var(--art); }
+    .cover.a { --art: linear-gradient(145deg, #c7b6a1 0 30%, #9d5a50 31% 58%, #31463f 59%); }
+    .cover.b { --art: linear-gradient(150deg, #b7d2d4 0 38%, #66828d 39% 70%, #f2dba1 71%); }
+    .cover.c { --art: linear-gradient(130deg, #dcd8cd 0 28%, #7c7f7b 29% 48%, #34404a 49% 72%, #b86e5d 73%); }
+    .cover.d { --art: linear-gradient(160deg, #9ebf82 0 44%, #d1c78e 45% 68%, #4b6756 69%); }
+    .card-body { padding: 10px; }
+    .card h2 { margin: 0 0 4px; font-size: clamp(.92rem,4vw,1.16rem); line-height: 1.12; }
+    .card p { min-height: 38px; margin: 0; color: #6b756f; font-size: .76rem; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      font-size: .72rem;
+    }
+    .card-footer a { color: var(--green); font-weight: 900; text-decoration: none; }
+    @media (min-width: 720px) {
+      .topbar-inner, .shell { padding-inline: 28px; }
+      .heading { grid-template-columns: 1fr 440px; }
+      .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+      .card-body { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner"><div class="brand">Tủ truyện</div><nav class="nav"><a href="#">Trang chủ</a><a href="#">Bộ truyện</a><a href="#">Tủ của tôi</a></nav></div></div>
+  <main class="shell">
+    <section class="heading">
+      <div><p>Danh mục truyện</p><h1>Bộ truyện</h1></div>
+      <form class="search"><input aria-label="Tìm kiếm" placeholder="Tìm theo tên, tác giả hoặc nhà xuất bản"><button>Tìm kiếm</button></form>
+    </section>
+    <section class="gallery">
+      <article class="card"><div class="cover a"></div><div class="card-body"><h2>Dấu Ấn Rồng</h2><p>Nguyễn Hương · 12 tập</p><div class="card-footer"><span>Shueisha</span><a href="#">Xem tập →</a></div></div></article>
+      <article class="card"><div class="cover b"></div><div class="card-body"><h2>Biên Niên Xanh</h2><p>Lê Minh · 8 tập</p><div class="card-footer"><span>Kodansha</span><a href="#">Xem tập →</a></div></div></article>
+      <article class="card"><div class="cover c"></div><div class="card-body"><h2>Thành Phố Mực</h2><p>Trần An · 20 tập</p><div class="card-footer"><span>Square Enix</span><a href="#">Xem tập →</a></div></div></article>
+      <article class="card"><div class="cover d"></div><div class="card-body"><h2>Lối Về Rừng Xanh</h2><p>Mai Phương · 6 tập</p><div class="card-footer"><span>Hakusensha</span><a href="#">Xem tập →</a></div></div></article>
+    </section>
+  </main>
+</body>
+</html>

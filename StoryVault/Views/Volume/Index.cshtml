@@ -1,0 +1,99 @@
+@model IReadOnlyCollection<StoryVault.ViewModels.VolumeListViewModel>
+@using StoryVault.Models
+
+@{
+    var seriesTitle = (string?)ViewBag.SeriesTitle;
+    ViewData["Title"] = string.IsNullOrWhiteSpace(seriesTitle)
+        ? "Các tập truyện"
+        : seriesTitle;
+    var seriesId = (Guid)ViewBag.SeriesId;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/volume.css" asp-append-version="true" />
+}
+
+<section class="volume-page-heading">
+    <div class="volume-heading-copy">
+        <p class="volume-kicker">Chi tiết bộ truyện</p>
+        <h1>@(string.IsNullOrWhiteSpace(seriesTitle) ? "Danh sách tập truyện" : seriesTitle)</h1>
+        <div class="volume-heading-meta">
+            <span><strong>@Model.Count</strong> @(Model.Count == 1 ? "tập" : "tập")</span>
+            <a class="back-link" asp-controller="Series" asp-action="Index">← Danh sách bộ truyện</a>
+        </div>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+    {
+        <a class="volume-add-button" asp-action="Create" asp-route-seriesId="@seriesId">＋ Thêm tập</a>
+    }
+</section>
+
+@if (TempData["CatalogError"] is string catalogError)
+{
+    <div class="empty-state" role="alert">@catalogError</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h2>Chưa có tập truyện</h2>
+        <p>Bộ truyện này hiện chưa có tập nào trong danh mục.</p>
+        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+        {
+            <a class="button button-primary" asp-action="Create" asp-route-seriesId="@seriesId">Thêm tập đầu tiên</a>
+        }
+    </div>
+}
+
+<div class="volume-grid">
+    @foreach (var volume in Model)
+    {
+        <article class="volume-card" aria-labelledby="volume-title-@volume.Id">
+            <div class="cover">
+                @if (!string.IsNullOrWhiteSpace(volume.CoverUrl))
+                {
+                    <img src="@volume.CoverUrl"
+                         alt="Ảnh bìa tập @volume.Number"
+                         loading="lazy"
+                         onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+                }
+                <span class="cover-placeholder" aria-label="Không có ảnh bìa"
+                      @(string.IsNullOrWhiteSpace(volume.CoverUrl) ? "" : "hidden")>
+                    <span class="cover-placeholder-label">Tập</span>
+                    <strong>@volume.Number</strong>
+                </span>
+            </div>
+            <div class="volume-details">
+                <div class="volume-title-row">
+                    <h2 id="volume-title-@volume.Id">@(volume.Number.HasValue ? $"Tập {volume.Number}" : "Một cuốn")</h2>
+                    <p class="volume-price"><span>Giá bìa</span><strong>@volume.ListPrice.ToString("N0") đ</strong></p>
+                </div>
+                @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                {
+                    <div class="library-actions" aria-label="Thêm tập @volume.Number vào tủ truyện">
+                        <form asp-controller="Library" asp-action="Add" method="post" class="inline-form">
+                            <input type="hidden" name="volumeId" value="@volume.Id" />
+                            <input type="hidden" name="status" value="@UserVolumeStatus.Owned" />
+                            <button type="submit" class="volume-library-primary">Đã sở hữu</button>
+                        </form>
+                        <form asp-controller="Library" asp-action="Add" method="post" class="inline-form">
+                            <input type="hidden" name="volumeId" value="@volume.Id" />
+                            <input type="hidden" name="status" value="@UserVolumeStatus.Wishlist" />
+                            <button type="submit" class="volume-library-secondary">Muốn mua</button>
+                        </form>
+                    </div>
+                }
+                @if (volume.CanEdit)
+                {
+                    <div class="creator-actions" aria-label="Hành động của người tạo">
+                        <a asp-action="Edit" asp-route-id="@volume.Id" aria-label="Sửa tập @volume.Number">Sửa</a>
+                        <form asp-action="Delete" asp-route-id="@volume.Id" method="post" class="inline-form"
+                              onsubmit="return confirm('Xóa tập @volume.Number khỏi danh mục?');">
+                            <button type="submit" aria-label="Xóa tập @volume.Number">Xóa</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </article>
+    }
+</div>

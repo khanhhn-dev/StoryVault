@@ -1,0 +1,38 @@
+@model IReadOnlyCollection<StoryVault.ViewModels.LibraryItemViewModel>
+
+@{
+    ViewData["Title"] = "Tủ của tôi";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Bộ sưu tập cá nhân</p>
+        <h1>Tủ của tôi</h1>
+    </div>
+</section>
+
+<div class="table-wrap">
+<table class="data-table">
+    <thead>
+        <tr><th>Series</th><th>Volume</th><th>Status</th><th>Paid price</th><th>Purchase date</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.SeriesTitle</td>
+            <td>@item.VolumeNumber</td>
+            <td>@(item.Status == StoryVault.Models.UserVolumeStatus.Owned ? "Đã sở hữu" : "Muốn mua")</td>
+            <td>@(item.PaidPrice?.ToString("N0") + " đ")</td>
+            <td>@item.PurchasedAt?.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                <form asp-action="Remove" asp-route-id="@item.Id" method="post" style="display:inline;">
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

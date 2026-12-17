@@ -1,0 +1,62 @@
+@model StoryVault.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/account.css" asp-append-version="true" />
+}
+
+<div class="auth-layout">
+    <section class="auth-card">
+        <p class="auth-kicker">Tham gia Tủ truyện</p>
+        <h1>Tạo tài khoản</h1>
+        <p class="auth-welcome">Lưu các tập truyện bạn sở hữu và những bộ truyện đang muốn mua.</p>
+        <form asp-action="Register" method="post" class="form-stack">
+            <div asp-validation-summary="ModelOnly" class="auth-validation-summary"></div>
+            <div class="form-field">
+                <label asp-for="FullName">Họ và tên</label>
+                <input asp-for="FullName" autocomplete="name" placeholder="Nguyễn Văn An"
+                       data-val="true"
+                       data-val-required="Vui lòng nhập họ và tên."
+                       data-val-length="Họ và tên không được vượt quá 100 ký tự."
+                       data-val-length-max="100" />
+                <span asp-validation-for="FullName" class="field-error"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" autocomplete="email" placeholder="ban@example.com"
+                       data-val="true"
+                       data-val-required="Vui lòng nhập email."
+                       data-val-email="Vui lòng nhập email hợp lệ." />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Password">Mật khẩu</label>
+                <input asp-for="Password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự"
+                       data-val="true"
+                       data-val-required="Vui lòng nhập mật khẩu."
+                       data-val-length="Mật khẩu phải từ 6 đến 100 ký tự."
+                       data-val-length-min="6"
+                       data-val-length-max="100" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="ConfirmPassword">Nhập lại mật khẩu</label>
+                <input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Nhập lại mật khẩu"
+                       data-val="true"
+                       data-val-required="Vui lòng nhập lại mật khẩu."
+                       data-val-equalto="Mật khẩu nhập lại không khớp."
+                       data-val-equalto-other="*.Password" />
+                <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+            </div>
+            <button type="submit" class="auth-primary-button">Tạo tài khoản</button>
+        </form>
+        <p class="auth-link">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

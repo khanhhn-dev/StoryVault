@@ -1,0 +1,160 @@
+.auth-layout {
+  min-height: calc(100vh - 192px);
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  padding: 28px;
+  box-shadow: 0 16px 42px rgba(36,56,46,.08);
+}
+
+.auth-kicker {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 8vw, 2.35rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.auth-welcome {
+  margin: 10px 0 22px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: .88rem;
+  font-weight: 800;
+}
+
+.form-field input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  padding: 11px 12px;
+  font: 500 1rem "Segoe UI", Helvetica, sans-serif;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-field input::placeholder {
+  color: #98a29c;
+}
+
+.form-field input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(47,101,77,.14);
+  outline: none;
+}
+
+.form-field input.input-validation-error {
+  border-color: var(--danger);
+}
+
+.field-error {
+  min-height: 18px;
+  color: var(--danger);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.auth-validation-summary {
+  color: var(--danger);
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+.auth-validation-summary:empty {
+  display: none;
+}
+
+.remember-row {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.check-label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: .92rem;
+  font-weight: 700;
+}
+
+.check-label input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.auth-primary-button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  padding: 12px 16px;
+  font: 800 1rem "Segoe UI", Helvetica, sans-serif;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.auth-primary-button:hover,
+.auth-primary-button:focus-visible {
+  background: #244f3c;
+}
+
+.auth-primary-button:active {
+  transform: translateY(1px);
+}
+
+.auth-link {
+  margin: 18px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: .92rem;
+}
+
+.auth-link a {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

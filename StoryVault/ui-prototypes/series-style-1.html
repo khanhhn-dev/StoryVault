@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biến thể 1 — Phòng trưng bày tối</title>
+  <style>
+    :root {
+      --bg: #11131a;
+      --panel: #1b1e28;
+      --paper: #f1eee7;
+      --accent: #ff6b45;
+      --ink: #f7f4ec;
+      --muted: #aeb2bd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 18px 16px 64px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand { color: var(--paper); font-size: 1.08rem; font-weight: 800; letter-spacing: .02em; }
+    .brand span { color: var(--accent); }
+    .nav { display: flex; gap: 6px; }
+    .nav a {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      text-decoration: none;
+      padding: 9px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .kicker {
+      color: var(--accent);
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 6px 0 0; max-width: 620px; font-size: clamp(2.4rem, 11vw, 5.8rem); line-height: .92; }
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      width: 100%;
+      max-width: 620px;
+      border-bottom: 1px solid #4c5060;
+    }
+    .search input {
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 14px 4px;
+      font-family: Arial, sans-serif;
+      outline: none;
+    }
+    .search button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-family: Arial, sans-serif;
+      font-weight: 800;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 10px;
+    }
+    .cover {
+      position: relative;
+      aspect-ratio: 3 / 4.35;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #343947;
+      box-shadow: 0 18px 30px rgba(0,0,0,.28);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, transparent 55%, rgba(0,0,0,.72)),
+        var(--art);
+    }
+    .cover.red { --art: linear-gradient(145deg, #f7dfc2 0 24%, #b33c2f 25% 62%, #1e2432 63%); }
+    .cover.blue { --art: radial-gradient(circle at 72% 28%, #bfe1dd 0 12%, transparent 13%), linear-gradient(145deg, #84a7b7 0 42%, #25384d 43% 68%, #d1ab68 69%); }
+    .cover.ink { --art: repeating-linear-gradient(135deg, #d9d2c3 0 12px, #7d7d78 13px 16px), linear-gradient(45deg, #17191e, #d9d2c3); }
+    .cover.green { --art: radial-gradient(circle at 30% 34%, #d7b96f 0 9%, transparent 10%), linear-gradient(160deg, #8ab49c 0 48%, #305647 49% 72%, #e9dfc4 73%); }
+    .cover-label {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      z-index: 1;
+    }
+    .cover-label h2 { margin: 0 0 3px; font-size: clamp(.92rem, 4vw, 1.25rem); line-height: 1.05; }
+    .cover-label p { margin: 0; color: #dddcd5; font-family: Arial, sans-serif; font-size: .72rem; }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: .76rem;
+    }
+    .meta a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+    @media (min-width: 720px) {
+      .shell { padding-inline: 32px; }
+      .hero { grid-template-columns: 1fr 420px; align-items: end; }
+      .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">TỦ <span>TRUYỆN</span></div>
+      <nav class="nav"><a href="#">Trang chủ</a><a href="#">Bộ truyện</a><a href="#">Tủ của tôi</a></nav>
+    </header>
+    <section class="hero">
+      <div><div class="kicker">Danh mục manga</div><h1>Bộ truyện</h1></div>
+      <form class="search"><input aria-label="Tìm bộ truyện" placeholder="Tìm tên truyện, tác giả…"><button>Tìm →</button></form>
+    </section>
+    <main class="gallery">
+      <article><div class="cover red"><div class="cover-label"><h2>Dấu Ấn Rồng</h2><p>Nguyễn Hương · Shueisha</p></div></div><div class="meta"><span>12 tập</span><a href="#">Xem chi tiết</a></div></article>
+      <article><div class="cover blue"><div class="cover-label"><h2>Biên Niên Xanh</h2><p>Lê Minh · Kodansha</p></div></div><div class="meta"><span>8 tập</span><a href="#">Xem chi tiết</a></div></article>
+      <article><div class="cover ink"><div class="cover-label"><h2>Thành Phố Mực</h2><p>Trần An · Square Enix</p></div></div><div class="meta"><span>20 tập</span><a href="#">Xem chi tiết</a></div></article>
+      <article><div class="cover green"><div class="cover-label"><h2>Lối Về Rừng Xanh</h2><p>Mai Phương · Hakusensha</p></div></div><div class="meta"><span>6 tập</span><a href="#">Xem chi tiết</a></div></article>
+    </main>
+  </div>
+</body>
+</html>

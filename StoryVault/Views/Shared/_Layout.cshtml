@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tủ truyện</title>
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StoryVault.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header class="topbar">
+        <nav class="topbar-inner" aria-label="Điều hướng chính">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Tủ truyện - Trang chủ">Tủ truyện</a>
+            <div class="nav-links">
+                <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Series" asp-action="Index">Bộ truyện</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index">Quản trị</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Library" asp-action="Index">Tủ của tôi</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        <button type="submit">Đăng xuất</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+                    <a class="nav-accent" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                }
+            </div>
+        </nav>
+    </header>
+    <main class="app-shell" role="main">
+        @RenderBody()
+    </main>
+    <footer class="app-footer">
+        <div class="app-shell app-footer-inner">
+            <span>&copy; 2026 Tủ truyện</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

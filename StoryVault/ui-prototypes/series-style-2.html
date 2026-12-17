@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biến thể 2 — Nhật ký tạp chí</title>
+  <style>
+    :root {
+      --cream: #fffaf0;
+      --yellow: #ffca38;
+      --blue: #1c5c8c;
+      --coral: #ff6e61;
+      --ink: #17171a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+    .shell { max-width: 1160px; margin: 0 auto; padding: 14px 14px 56px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      padding: 10px 12px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .brand { font-size: 1.05rem; font-weight: 1000; text-transform: uppercase; }
+    .nav { display: flex; gap: 10px; }
+    .nav a { color: var(--ink); font-size: .78rem; font-weight: 900; text-decoration: none; }
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 24px 0 18px;
+    }
+    h1 { margin: 0; font-size: clamp(2.8rem, 14vw, 6.5rem); line-height: .82; letter-spacing: -.09em; text-transform: uppercase; }
+    .issue { align-self: end; border: 2px solid var(--ink); background: var(--coral); padding: 8px 10px; font-size: .78rem; font-weight: 900; text-transform: uppercase; }
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .search input { min-width: 0; border: 0; padding: 14px; font: 900 .9rem "Trebuchet MS", sans-serif; outline: none; }
+    .search button { border: 0; border-left: 2px solid var(--ink); background: var(--blue); color: #fff; padding-inline: 16px; font-weight: 900; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; margin-top: 22px; }
+    .card { border: 2px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+    .cover { position: relative; aspect-ratio: 3 / 4.2; overflow: hidden; border-bottom: 2px solid var(--ink); }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--art);
+      clip-path: polygon(0 0,100% 0,100% 86%,78% 100%,0 92%);
+    }
+    .cover.a { --art: radial-gradient(circle at 68% 28%, #ffed9c 0 12%, transparent 13%), linear-gradient(135deg, #ff7f72 0 55%, #233c64 56%); }
+    .cover.b { --art: repeating-radial-gradient(circle at 20% 30%, #dfe7dc 0 15px, #668aa8 16px 28px); }
+    .cover.c { --art: linear-gradient(125deg, #f8cf52 0 25%, #26262b 26% 52%, #daedf0 53% 72%, #e45e54 73%); }
+    .cover.d { --art: radial-gradient(ellipse at 50% 38%, #f3efde 0 18%, transparent 19%), linear-gradient(155deg, #80b887 0 58%, #31545e 59%); }
+    .volume-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      padding: 5px 7px;
+      font-size: .68rem;
+      font-weight: 1000;
+    }
+    .card-body { min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; }
+    .card h2 { margin: 0 0 5px; font-size: clamp(.95rem,4vw,1.28rem); line-height: 1.05; }
+    .card p { margin: 0; font-size: .76rem; line-height: 1.35; }
+    .card a { align-self: flex-start; margin-top: 10px; color: var(--ink); font-size: .78rem; font-weight: 1000; text-decoration-thickness: 3px; }
+    @media (min-width: 720px) {
+      .shell { padding-inline: 28px; }
+      .intro { grid-template-columns: 1fr auto; align-items: end; }
+      .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+      .card-body { min-height: 132px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><div class="brand">Tủ truyện</div><nav class="nav"><a href="#">Trang chủ</a><a href="#">Bộ truyện</a><a href="#">Tủ tôi</a></nav></header>
+    <section class="intro">
+      <h1>Bộ truyện</h1>
+      <div class="issue">Số 04 · Danh mục mới</div>
+    </section>
+    <form class="search"><input aria-label="Tìm kiếm" placeholder="Tìm truyện của bạn…"><button>TÌM</button></form>
+    <main class="gallery">
+      <article class="card"><div class="cover a"><span class="volume-tag">12 TẬP</span></div><div class="card-body"><div><h2>Dấu Ấn Rồng</h2><p>Nguyễn Hương</p></div><a href="#">Xem chi tiết →</a></div></article>
+      <article class="card"><div class="cover b"><span class="volume-tag">8 TẬP</span></div><div class="card-body"><div><h2>Biên Niên Xanh</h2><p>Lê Minh</p></div><a href="#">Xem chi tiết →</a></div></article>
+      <article class="card"><div class="cover c"><span class="volume-tag">20 TẬP</span></div><div class="card-body"><div><h2>Thành Phố Mực</h2><p>Trần An</p></div><a href="#">Xem chi tiết →</a></div></article>
+      <article class="card"><div class="cover d"><span class="volume-tag">6 TẬP</span></div><div class="card-body"><div><h2>Lối Về Rừng Xanh</h2><p>Mai Phương</p></div><a href="#">Xem chi tiết →</a></div></article>
+    </main>
+  </div>
+</body>
+</html>

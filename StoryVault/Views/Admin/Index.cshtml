@@ -1,0 +1,180 @@
+@model StoryVault.ViewModels.AdminOverviewViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan quản trị";
+}
+
+<style>
+    /* ===== TẠM THỜI: style cho trang Admin Overview ===== */
+
+    /* Tiêu đề trang */
+    .page-heading { margin-bottom: 24px; }
+    .page-heading h1 {
+        margin: 6px 0 0;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        letter-spacing: -.03em;
+        line-height: 1.15;
+    }
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+        font-size: .72rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+    }
+
+    /* Thẻ thống kê */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 36px;
+    }
+    .stat-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--green);
+        border-radius: 16px;
+        background: var(--white);
+        box-shadow: 0 1px 2px rgba(24,37,31,.04);
+    }
+    .stat-card span {
+        color: var(--muted);
+        font-size: .82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+    .stat-card strong {
+        font-size: 2.2rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -.03em;
+        color: var(--green);
+    }
+
+    /* Mỗi khu vực */
+    .admin-section { margin-bottom: 36px; }
+    .admin-section h2 {
+        margin: 0 0 12px;
+        font-size: 1.2rem;
+        letter-spacing: -.02em;
+    }
+
+    /* Bảng */
+    .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--white);
+        box-shadow: 0 1px 2px rgba(24,37,31,.04);
+    }
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .92rem;
+    }
+    .data-table th,
+    .data-table td {
+        padding: 12px 18px;
+        text-align: left;
+        white-space: nowrap;
+    }
+    .data-table thead th {
+        background: #e8ede8;
+        color: #59655f;
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--line);
+    }
+    .data-table tbody td { border-bottom: 1px solid var(--line); }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:nth-child(even) { background: rgba(238,241,237,.55); }
+    .data-table tbody tr:hover { background: rgba(205,220,117,.28); }
+
+    /* Cột đầu là tên/nhãn chính: đậm hơn */
+    .data-table tbody td:first-child { font-weight: 600; }
+
+    /* Bảng "Tập truyện": căn phải cột số (Tập, Giá bìa) */
+    .admin-section:nth-of-type(3) .data-table th:nth-child(n+2),
+    .admin-section:nth-of-type(3) .data-table td:nth-child(n+2) {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @@media (max-width: 640px) {
+        .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+        .stat-card { flex-direction: row; align-items: baseline; justify-content: space-between; }
+        .stat-card strong { font-size: 1.8rem; }
+        .data-table th, .data-table td { padding: 10px 12px; }
+    }
+</style>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Chế độ chỉ xem</p>
+        <h1>Tổng quan quản trị</h1>
+    </div>
+</section>
+
+<div class="stats-grid">
+    <article class="stat-card"><span>Người dùng</span><strong>@Model.UserCount</strong></article>
+    <article class="stat-card"><span>Bộ truyện</span><strong>@Model.SeriesCount</strong></article>
+    <article class="stat-card"><span>Tập truyện</span><strong>@Model.VolumeCount</strong></article>
+</div>
+
+<section class="admin-section">
+<h2>Người dùng</h2>
+<div class="table-wrap">
+<table class="data-table">
+    <thead><tr><th>Email</th><th>Họ tên</th></tr></thead>
+    <tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr><td>@user.Email</td><td>@user.FullName</td></tr>
+    }
+    </tbody>
+</table>
+</div>
+</section>
+
+<section class="admin-section">
+<h2>Bộ truyện</h2>
+<div class="table-wrap">
+<table class="data-table">
+    <thead><tr><th>Tên truyện</th><th>Tác giả</th><th>Nhà xuất bản</th></tr></thead>
+    <tbody>
+    @foreach (var series in Model.Series)
+    {
+        <tr><td>@series.Title</td><td>@series.Author</td><td>@series.Publisher</td></tr>
+    }
+    </tbody>
+</table>
+</div>
+</section>
+
+<section class="admin-section">
+<h2>Tập truyện</h2>
+<div class="table-wrap">
+<table class="data-table">
+    <thead><tr><th>Bộ truyện</th><th>Tập</th><th>Giá bìa</th></tr></thead>
+    <tbody>
+    @foreach (var volume in Model.Volumes)
+    {
+                    <tr><td>@volume.SeriesTitle</td><td>@volume.Number</td><td>@volume.ListPrice.ToString("N0") ₫</td></tr>
+    }
+    </tbody>
+</table>
+</div>
+</section>

@@ -1,0 +1,36 @@
+@model StoryVault.ViewModels.UserVolumeEditViewModel
+@using StoryVault.Models
+
+@{
+    ViewData["Title"] = "Edit library item";
+}
+
+<h1>Edit library item</h1>
+
+<p>@Model.SeriesTitle volume @Model.VolumeNumber</p>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="VolumeId" type="hidden" />
+    <div asp-validation-summary="ModelOnly"></div>
+    <p>
+        <label asp-for="Status"></label><br />
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<UserVolumeStatus>()"></select>
+        <span asp-validation-for="Status"></span>
+    </p>
+    <p>
+        <label asp-for="PaidPrice"></label><br />
+        <input asp-for="PaidPrice" />
+        <span asp-validation-for="PaidPrice"></span>
+    </p>
+    <p>
+        <label asp-for="PurchasedAt"></label><br />
+        <input asp-for="PurchasedAt" type="date" />
+        <span asp-validation-for="PurchasedAt"></span>
+    </p>
+    <button type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

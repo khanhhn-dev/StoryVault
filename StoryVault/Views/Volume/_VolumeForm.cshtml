@@ -1,0 +1,80 @@
+@model StoryVault.ViewModels.VolumeEditViewModel
+
+@{
+    var isEdit = ViewData["IsEdit"] as bool? == true;
+    var formAction = isEdit ? "Edit" : "Create";
+    var pageEyebrow = isEdit ? "Cập nhật thông tin" : "Thêm mới";
+    var pageTitle = isEdit ? "Chỉnh sửa tập truyện" : "Thêm tập truyện";
+    var submitText = isEdit ? "Lưu thay đổi" : "Tạo tập truyện";
+}
+
+<section class="volume-form-page">
+    <header class="volume-form-header">
+        <p>@pageEyebrow</p>
+        <h1>@pageTitle</h1>
+    </header>
+
+    <form asp-action="@formAction" method="post" enctype="multipart/form-data" class="volume-form">
+        <input asp-for="SeriesId" type="hidden" />
+        @if (isEdit)
+        {
+            <input asp-for="Id" type="hidden" />
+        }
+
+        <div asp-validation-summary="ModelOnly" class="volume-form-summary"></div>
+
+        <div class="volume-form-grid">
+            <div class="volume-form-fields">
+                <div class="volume-form-field">
+                    <label asp-for="Number">Số tập</label>
+                    <input asp-for="Number" class="volume-form-input" inputmode="numeric" />
+                    <span asp-validation-for="Number" class="volume-form-validation"></span>
+                </div>
+
+                <div class="volume-form-field">
+                    <label asp-for="ListPrice">Giá bán</label>
+                    <input asp-for="ListPrice" class="volume-form-input" inputmode="decimal" />
+                    <span asp-validation-for="ListPrice" class="volume-form-validation"></span>
+                </div>
+            </div>
+
+            <div class="volume-form-cover">
+                <label asp-for="CoverFile" class="volume-form-cover-label">Ảnh bìa</label>
+
+                <div class="volume-cover-preview">
+                    @if (isEdit && !string.IsNullOrWhiteSpace(Model.CoverUrl))
+                    {
+                        <img id="current-cover"
+                             src="@Model.CoverUrl"
+                             alt="Ảnh bìa hiện tại"
+                             class="volume-cover-preview-image" />
+                    }
+                    else
+                    {
+                        <div id="cover-placeholder" class="volume-cover-placeholder" aria-hidden="true">
+                            <span>Ảnh bìa</span>
+                        </div>
+                    }
+                    <img id="cover-preview"
+                         alt="Xem trước ảnh bìa mới"
+                         class="volume-cover-preview-image"
+                         hidden />
+                </div>
+
+                <input asp-for="CoverFile"
+                       type="file"
+                       accept="image/jpeg,image/png,image/webp"
+                       class="volume-form-file" />
+                <span asp-validation-for="CoverFile" class="volume-form-validation"></span>
+            </div>
+        </div>
+
+        <div class="volume-form-actions">
+            <a asp-controller="Volume"
+               asp-action="Index"
+               asp-route-seriesId="@Model.SeriesId"
+               class="volume-form-cancel">Hủy</a>
+            <button type="submit" class="volume-form-submit">@submitText</button>
+        </div>
+    </form>
+</section>
