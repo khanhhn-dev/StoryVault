@@ -1,0 +1,34 @@
+name: build-and-deploy
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./StoryVault/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/storyvault:latest
+
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: storyvault
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          images: ghcr.io/${{ github.repository_owner }}/storyvault:latest
